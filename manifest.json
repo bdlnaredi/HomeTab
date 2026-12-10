@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HomeTab",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A fast, private new tab page with one-click tiles for your self-hosted apps. No tracking, no ads.",
   "chrome_url_overrides": {
     "newtab": "newtab.html"

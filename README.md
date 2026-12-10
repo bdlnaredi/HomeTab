@@ -1,6 +1,6 @@
 # HomeTab
 
-A fast, private new tab page for Brave (and any Chromium browser) with one-click tiles for your self-hosted apps — MediaHub, GoatMediaStackarr, Plex, Sonarr, Radarr, Prowlarr, qBittorrent, Photos, Stasharr, Unraid and your own sites.
+A fast, private new tab page for Brave (and any Chromium browser) with one-click tiles for your self-hosted apps — MediaHub, GoatMediaStackarr, Plex, Sonarr, Radarr, Prowlarr, qBittorrent, Photos, Stasharr, Unraid, NetWatch and your own sites.
 
 No tracking, no ads, no outside requests. Your tiles are stored only in your browser.
 

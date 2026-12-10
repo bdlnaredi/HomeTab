@@ -23,7 +23,8 @@ const DEFAULTS = {
       { id: 'a12', name: 'Stasharr', url: 'http://{server}:2704' }
     ]},
     { id: 'g-server', name: 'Server', apps: [
-      { id: 'a13', name: 'Unraid', url: 'http://{server}' }
+      { id: 'a13', name: 'Unraid', url: 'http://{server}' },
+      { id: 'a16', name: 'NetWatch', url: 'http://{server}:8790' }
     ]},
     { id: 'g-sites', name: 'My sites', apps: [
       { id: 'a14', name: 'Shree Shyam Mandir', url: 'https://mandir.bdlnaredi.uk' },
@@ -65,7 +66,25 @@ async function load() {
     state = clone(DEFAULTS);
   }
   state.settings = Object.assign({}, DEFAULTS.settings, state.settings);
+  if (addNewDefaults()) save();
   render();
+}
+
+// Tiles added in later versions: add them once for people who already set up HomeTab.
+const NEW_TILES = [{ key: 'netwatch', group: 'g-server', app: { id: 'a16', name: 'NetWatch', url: 'http://{server}:8790' } }];
+function addNewDefaults() {
+  state.added = Array.isArray(state.added) ? state.added : [];
+  let changed = false;
+  for (const t of NEW_TILES) {
+    if (state.added.includes(t.key)) continue;
+    state.added.push(t.key);
+    changed = true;
+    const exists = state.groups.some((g) => g.apps.some((a) => a.name.toLowerCase() === t.app.name.toLowerCase()));
+    if (exists) continue;
+    const group = state.groups.find((g) => g.id === t.group) || state.groups.find((g) => /server/i.test(g.name)) || state.groups[0];
+    if (group) group.apps.push(Object.assign({}, t.app, { id: uid() }));
+  }
+  return changed;
 }
 function save() {
   return chrome.storage.local.set({ [KEY]: state });
